@@ -8,16 +8,16 @@ A multilingual visual question answering benchmark on Ayurvedic medicinal plants
 
 | Split | Items | Questions | Plants | Notes |
 |---|---|---|---|---|
-| `train` | 52,305 | 13,079 | training plants | |
-| `test` | 18,486 | 4,622 | 206 held-out plants | 3,256 items marked `hard: true` |
+| `train` | 38,750 | 9,689 | training plants | |
+| `test` | 14,258 | 3,565 | 206 held-out plants | 1,672 items (418 questions) marked `hard: true` |
 
 Each question appears in four languages (one item per language). The split is by plant: no test plant appears in any training item.
 
-**Download.** The data (questions, 2,923 photos, photo credits) is on Hugging Face: https://huggingface.co/datasets/Utathyaworks/plant_health
+**Download.** The data (questions, 2,919 photos, photo credits) is on Hugging Face: https://huggingface.co/datasets/REPO_ID
 
 ```python
 from huggingface_hub import snapshot_download
-root = snapshot_download("Utathyaworks/plant_health", repo_type="dataset")   # data/train.jsonl, data/test.jsonl, images/, data/image_credits.csv
+root = snapshot_download("REPO_ID", repo_type="dataset")   # data/train.jsonl, data/test.jsonl, images/, data/image_credits.csv
 ```
 
 **Item format**
@@ -28,17 +28,18 @@ root = snapshot_download("Utathyaworks/plant_health", repo_type="dataset")   # d
  "images": ["images/P001/P001-09.jpg"],
  "question": "In Ayurveda, the plant shown in the image is described as Kaṭu. Is Kaṭu recorded as its rasa, its vipāka, or both?",
  "options": {"A": "Both rasa and vipāka", "B": "Vipāka only", "C": "Rasa only", "D": "Not sure"},
- "answer": "A", "chance": 0.3333, "split": "train", "hard": false,
+ "answer": "A", "level": "C1", "chance": 0.3333, "split": "train", "hard": false,
  "question_named": "...", "options_named": {"...": "..."}}
 ```
 
 - `area`: A identification, B properties, C therapeutic use, D disease reasoning, F verification.
+- `level`: C1 retrieves one relation, C2 composes two, C3 compares plants (similar species, odd one out, shared condition), C4 verifies a claim.
 - `question_named` / `options_named` (when present): the same question with the plant's name written instead of the photo, for photo-versus-name comparisons.
 - `hard`: test items on rare or look-alike plants combined with the harder question types.
 
-## Results
+## Results (paper draft)
 
-Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap intervals in brackets.
+Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap intervals in brackets. These numbers are from the paper draft and will be recomputed on the released test split.
 
 | Model | Test | Hard | English | Hindi | Bengali | Assamese |
 |---|---|---|---|---|---|---|
