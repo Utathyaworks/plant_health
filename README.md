@@ -51,28 +51,28 @@ Zero-shot accuracy (%) on the full test split (18,486 items; hard: 3,256 items),
 
 \* Replies without an option letter scored by the highest first-token option probability.
 
-**Test-time methods and post-training** (Qwen2.5-VL-3B, 3,564 property-direction test items from the first scored set)
+**Test-time methods and post-training** (Qwen2.5-VL-3B, the 4,620 property-direction items of the test set; 95% bootstrap intervals by question)
 
 | Method | Accuracy |
 |---|---|
-| Zero-shot | 41.2 |
-| Chain-of-thought | 35.3 |
-| Self-consistency (8 samples) | 38.9 |
-| Translate to English | 35.2 |
-| Plain LoRA SFT | **47.5** [44.7, 50.6] |
-| SFT with relatives' soft targets | 46.2 [43.4, 49.2] |
+| Zero-shot | 37.2 [35.1, 39.3] |
+| Chain-of-thought | 32.4 [30.4, 34.4] |
+| Self-consistency (8 samples) | 35.3 [33.4, 37.2] |
+| Translate to English | 32.0 [30.1, 34.0] |
+| Plain LoRA SFT | 43.1 [40.5, 45.4] |
+| SFT with relatives' soft targets | 43.2 [40.7, 45.5] |
 | GRPO, DAPO, DPO, knowledge-reconstruction SFT → GRPO | running |
 
-**Internal layers** (Qwen2.5-VL-3B, test). The answer forms late: layers 0–27 are at chance, accuracy rises from layer 28 and peaks at layer 35 (38.6). Correct answers settle earlier (median layer 31 of 36) than wrong ones (34).
+**Internal layers** (Qwen2.5-VL-3B, all 18,486 test items). Correct answers settle earlier (median layer 31 of 36) than wrong ones (34).
 
 | Readout | Accuracy |
 |---|---|
-| Final layer | 38.1 |
-| DoLa | 33.4 |
-| VCD | 38.2 |
-| Layer trajectory | 37.9 |
-| Learned layer ensemble | 35.0 |
-| Consensus over the four language versions | 39.2 |
+| Final layer | 34.7 |
+| DoLa | 28.3 |
+| VCD | 34.7 |
+| Layer trajectory | 34.6 |
+| Learned layer ensemble | 33.0 |
+| Consensus over the four language versions | 35.6 |
 
 ## Method ideas tested in synthetic mocks
 
