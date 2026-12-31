@@ -36,9 +36,9 @@ root = snapshot_download("Utathyaworks/plant_health", repo_type="dataset")   # d
 - `question_named` / `options_named` (when present): the same question with the plant's name written instead of the photo, for photo-versus-name comparisons.
 - `hard`: test items on rare or look-alike plants combined with the harder question types.
 
-## Results (paper draft)
+## Results
 
-Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap intervals in brackets. These numbers are from the paper draft and will be recomputed on the released test split.
+Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap intervals in brackets.
 
 | Model | Test | Hard | English | Hindi | Bengali | Assamese |
 |---|---|---|---|---|---|---|
