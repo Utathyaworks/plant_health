@@ -8,16 +8,16 @@ A multilingual visual question answering benchmark on Ayurvedic medicinal plants
 
 | Split | Items | Questions | Plants | Notes |
 |---|---|---|---|---|
-| `train` | 38,750 | 9,689 | training plants | |
-| `test` | 14,258 | 3,565 | 206 held-out plants | 1,672 items (418 questions) marked `hard: true` |
+| `train` | 52,305 | 13,079 | training plants | |
+| `test` | 18,486 | 4,622 | 206 held-out plants | 3,256 items (814 questions) marked `hard: true` |
 
 Each question appears in four languages (one item per language). The split is by plant: no test plant appears in any training item.
 
-**Download.** The data (questions, 2,919 photos, photo credits) is on Hugging Face: https://huggingface.co/datasets/REPO_ID
+**Download.** The data (questions, 2,923 photos, photo credits) is on Hugging Face: https://huggingface.co/datasets/Utathyaworks/plant_health
 
 ```python
 from huggingface_hub import snapshot_download
-root = snapshot_download("REPO_ID", repo_type="dataset")   # data/train.jsonl, data/test.jsonl, images/, data/image_credits.csv
+root = snapshot_download("Utathyaworks/plant_health", repo_type="dataset")   # data/train.jsonl, data/test.jsonl, images/, data/image_credits.csv
 ```
 
 **Item format**
@@ -37,21 +37,21 @@ root = snapshot_download("REPO_ID", repo_type="dataset")   # data/train.jsonl, d
 - `question_named` / `options_named` (when present): the same question with the plant's name written instead of the photo, for photo-versus-name comparisons.
 - `hard`: test items on rare or look-alike plants combined with the harder question types.
 
-## Results (paper draft)
+## Results
 
-Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap intervals in brackets. These numbers are from the paper draft and will be recomputed on the released test split.
+Zero-shot accuracy (%) on the full test split (18,486 items; hard: 3,256 items), photo condition. 95% bootstrap intervals over questions in brackets.
 
 | Model | Test | Hard | English | Hindi | Bengali | Assamese |
 |---|---|---|---|---|---|---|
-| Qwen2.5-VL-3B | **38.1** [36.9, 39.3] | 25.7 [22.8, 29.1] | **43.9** | **38.1** | **36.4** | **33.9** |
-| Qwen3-VL-2B* | 34.3 [33.1, 35.4] | **26.1** [23.3, 29.4] | 40.7 | 34.7 | 30.5 | 31.3 |
-| MedGemma-4B | 33.7 [32.3, 34.9] | 19.5 [16.3, 22.7] | 35.6 | 33.1 | 32.9 | 33.0 |
-| InternVL3-1B | 27.9 [27.0, 28.8] | 21.0 [18.9, 23.0] | 31.5 | 30.3 | 26.3 | 23.6 |
-| SmolVLM2-2.2B* | 23.4 [22.5, 24.2] | 20.2 [18.1, 22.3] | 28.3 | 28.8 | 18.2 | 18.3 |
+| Qwen2.5-VL-3B | **34.8** [33.8, 36.0] | 24.5 [22.3, 26.7] | **39.6** | **35.5** | **32.6** | **31.6** |
+| Qwen3-VL-2B* | 31.8 [30.8, 32.8] | **25.3** [23.0, 27.7] | 35.5 | 32.7 | 28.9 | 30.1 |
+| MedGemma-4B | 31.0 [30.0, 32.0] | 20.5 [18.6, 22.6] | 32.0 | 30.7 | 30.6 | 30.8 |
+| InternVL3-1B | 25.5 [24.7, 26.3] | 17.5 [16.0, 19.0] | 31.3 | 27.5 | 21.1 | 22.1 |
+| SmolVLM2-2.2B* | 21.9 [21.2, 22.6] | 18.0 [16.5, 19.7] | 25.3 | 26.2 | 17.0 | 19.1 |
 
 \* Replies without an option letter scored by the highest first-token option probability.
 
-**Test-time methods and post-training** (Qwen2.5-VL-3B, 3,564 property-direction test questions)
+**Test-time methods and post-training** (Qwen2.5-VL-3B, 3,564 property-direction test items from the first scored set)
 
 | Method | Accuracy |
 |---|---|
@@ -59,8 +59,9 @@ Zero-shot accuracy (%), photo condition, Qwen2.5-VL-3B best. 95% bootstrap inter
 | Chain-of-thought | 35.3 |
 | Self-consistency (8 samples) | 38.9 |
 | Translate to English | 35.2 |
-| SFT with relatives' soft targets | **46.2** [43.4, 49.2] |
-| Plain LoRA SFT, GRPO, DAPO, DPO, knowledge-reconstruction SFT → GRPO | running |
+| Plain LoRA SFT | **47.5** [44.7, 50.6] |
+| SFT with relatives' soft targets | 46.2 [43.4, 49.2] |
+| GRPO, DAPO, DPO, knowledge-reconstruction SFT → GRPO | running |
 
 **Internal layers** (Qwen2.5-VL-3B, test). The answer forms late: layers 0–27 are at chance, accuracy rises from layer 28 and peaks at layer 35 (38.6). Correct answers settle earlier (median layer 31 of 36) than wrong ones (34).
 
