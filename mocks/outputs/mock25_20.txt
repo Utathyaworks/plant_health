@@ -1,0 +1,9 @@
+mock 25, 20 paired seeds. alpha_k (rho) [0.8  0.63 0.36 0.15 0.07 0.03]
+arm                                test  seen genus  unseen genus   arm4 minus arm
+1 SFT gold                         40.7        44.3          37.2   +5.95 [+5.44,+6.46]
+2 shrinkage FT l=0.3               41.1        44.6          37.7   +5.55 [+5.13,+5.97]
+3 retrieval (10-NN facts)          45.8        51.5          40.1   +0.91 [+0.04,+1.78]
+4 R2R                              46.7        50.4          43.0   
+5 R2R only (alpha=1)               48.9        53.2          44.6   -2.18 [-2.97,-1.39]
+6 R2R shuffled taxonomy            40.9        44.4          37.3   +5.83 [+5.34,+6.32]
+7 R2R latent groups (k-means)      45.0        48.6          41.5   +1.64 [+1.30,+1.99]

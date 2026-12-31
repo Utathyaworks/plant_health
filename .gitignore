@@ -1,0 +1,4 @@
+images/
+*.zip
+__pycache__/
+*.pyc

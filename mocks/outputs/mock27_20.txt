@@ -1,0 +1,14 @@
+
+== world tree, 20 paired seeds. fine-node purity vs true tree: true 1.00 embed 0.90 grad 0.74 random 0.41
+1 SFT                40.8   +0.10 [+0.02,+0.18]
+2 tree true          42.2   -1.32 [-1.90,-0.75]
+3 tree embed         41.3   -0.38 [-0.67,-0.08]
+4 tree grad          40.9   
+5 tree random        40.8   +0.09 [-0.02,+0.19]
+
+== world smooth, 20 paired seeds. fine-node purity vs true tree: true 1.00 embed 0.60 grad 0.70 random 0.35
+1 SFT                48.8   +0.00 [-0.11,+0.12]
+2 tree true          48.8   -0.02 [-0.14,+0.11]
+3 tree embed         48.8   -0.03 [-0.16,+0.10]
+4 tree grad          48.8   
+5 tree random        48.8   -0.06 [-0.17,+0.04]

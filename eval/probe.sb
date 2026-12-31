@@ -1,0 +1,15 @@
+#!/bin/bash
+#SBATCH -A <account>
+#SBATCH -p <gpu-partition>
+#SBATCH --qos=<qos>
+#SBATCH --gres=gpu:1
+#SBATCH -c 8
+#SBATCH --mem=64G
+#SBATCH -t 12:00:00
+#SBATCH -J ayur-layers
+#SBATCH -o logs/%x-%j.out
+set -uo pipefail
+R=${ENV_ROOT:-.}; source $R/miniforge/etc/profile.d/conda.sh; conda activate main
+export HF_HOME=$R/hf HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
+cd ./eval; hostname; nvidia-smi -L || exit 1
+python probe_layers.py ${TAG:-qwen25vl-3b} ${SPL:-test} ${N:-}

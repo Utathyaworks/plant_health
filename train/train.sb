@@ -1,0 +1,29 @@
+#!/bin/bash
+#SBATCH -A <account>
+#SBATCH -p <gpu-partition>
+#SBATCH --qos=<qos>
+#SBATCH --gres=gpu:1
+#SBATCH -c 12
+#SBATCH --mem=100G
+#SBATCH -t 48:00:00
+#SBATCH -J ayur-train
+#SBATCH -o logs/%x-%j.out
+# CMD="sft_dpo.py --mode sft --peft lora --name lora" EVAL=zs sbatch -J tr-lora train.sb
+# EVAL: zs (zero-shot prompt) | cot (chain-of-thought prompt) | none.  A rerun resumes training from the last checkpoint.
+set -uo pipefail
+R=${ENV_ROOT:-.}; source $R/miniforge/etc/profile.d/conda.sh; conda activate main
+PY=python
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True HF_HOME=$R/hf HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false VLLM_LOGGING_LEVEL=WARNING VLLM_USE_FLASHINFER_SAMPLER=0
+cd ./eval; hostname; nvidia-smi -L || exit 1
+[ -n "${SMOKE:-}" ] && { for c in "sft_dpo.py --mode sft --peft lora --name smoke-sft --n 64" "sft_dpo.py --mode dpo --peft lora --name smoke-dpo --n 64" "grpo.py --algo grpo --name smoke-grpo --n 16" "grpo.py --algo dapo --name smoke-dapo --n 16"; do echo "== $c"; $PY $c || { echo SMOKE_FAILED; exit 1; }; done; echo SMOKE_OK; exit 0; }
+NAME=$(echo $CMD | sed -n 's/.*--name \([^ ]*\).*/\1/p'); T=qwen25vl-3b@$NAME
+if [ -n "${PRESMOKE:-}" ]; then   # same command on 16 items (name NAME-smoke) before the full run
+  SM=$(echo $CMD | sed "s/--name $NAME/--name $NAME-smoke/" | sed 's/--steps [0-9]*//')
+  echo "== smoke: $SM --n 16"; $PY $SM --n 16 || { echo SMOKE_FAILED; exit 1; }; echo SMOKE_OK
+fi
+$PY $CMD || { echo TRAIN_FAILED; exit 1; }
+case ${EVAL:-none} in
+  zs)  DIR=1 python tt_baselines.py $T zs test && SPLIT=test python score.py $T.zs.dir ;;
+  cot) DIR=1 python tt_baselines.py $T cot test && SPLIT=test python score.py $T.cot.dir ;;
+esac
+echo ALL_DONE

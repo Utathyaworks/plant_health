@@ -1,0 +1,41 @@
+mock 21 field-aware KUGPO, 10 paired seeds; accuracy (sd); 8F minus arm, paired [95% CI] wins
+ world A (independent)
+  1 start                           85.4 (2.0)    +4.08 [+3.10,+5.05] 10/10
+  4 greedy IG rule                  89.3 (1.5)    +0.19 [-0.10,+0.47] 6/10
+  4F greedy field-aware rule        89.4 (1.5)    +0.05 [-0.10,+0.20] 5/10
+  5 utility SFT (IG)                88.5 (2.0)    +0.98 [-0.57,+2.52] 7/10
+  5F utility SFT (field-aware)      88.0 (2.0)    +1.46 [-0.27,+3.18] 8/10
+  7 plain GRPO (Method E)           89.2 (1.8)    +0.25 [-0.07,+0.58] 6/10
+  8 KUGPO (IG)                      89.3 (1.6)    +0.23 [-0.09,+0.54] 7/10
+  8F field-aware KUGPO              89.5 (1.6)   
+  9F 8F, shuffled utility           85.5 (2.4)    +3.97 [+3.08,+4.86] 10/10
+ world B (XOR)
+  1 start                           90.7 (3.8)    +2.05 [-1.90,+6.01] 7/10
+  4 greedy IG rule                  69.0 (8.5)   +23.70 [+17.28,+30.12] 10/10
+  4F greedy field-aware rule        69.6 (5.6)   +23.06 [+18.04,+28.09] 10/10
+  5 utility SFT (IG)                89.1 (7.3)    +3.60 [-3.67,+10.88] 4/10
+  5F utility SFT (field-aware)      88.4 (5.1)    +4.30 [-0.17,+8.77] 4/10
+  7 plain GRPO (Method E)           95.0 (0.2)    -2.33 [-5.01,+0.35] 0/10
+  8 KUGPO (IG)                      92.0 (3.7)    +0.73 [-3.38,+4.84] 3/10
+  8F field-aware KUGPO              92.7 (3.5)   
+  9F 8F, shuffled utility           82.0 (6.7)   +10.73 [+5.08,+16.37] 9/10
+ world C (sequential tree)
+  1 start                           65.1 (2.1)    +7.25 [+2.78,+11.72] 8/10
+  4 greedy IG rule                  71.9 (0.5)    +0.40 [-3.99,+4.79] 6/10
+  4F greedy field-aware rule        71.9 (0.7)    +0.42 [-3.85,+4.70] 6/10
+  5 utility SFT (IG)                73.7 (3.4)    -1.34 [-6.84,+4.17] 4/10
+  5F utility SFT (field-aware)      74.4 (3.2)    -2.12 [-7.22,+2.98] 5/10
+  7 plain GRPO (Method E)           67.5 (0.8)    +4.82 [+0.16,+9.47] 8/10
+  8 KUGPO (IG)                      72.8 (6.2)    -0.49 [-7.68,+6.71] 6/10
+  8F field-aware KUGPO              72.3 (6.0)   
+  9F 8F, shuffled utility           65.1 (3.0)    +7.24 [+1.66,+12.81] 8/10
+ world mean (mean of worlds)
+  1 start                           80.4 (1.7)    +4.46 [+3.09,+5.83] 10/10
+  4 greedy IG rule                  76.7 (2.9)    +8.10 [+5.34,+10.85] 10/10
+  4F greedy field-aware rule        77.0 (1.8)    +7.85 [+5.38,+10.31] 10/10
+  5 utility SFT (IG)                83.8 (2.6)    +1.08 [-0.47,+2.63] 8/10
+  5F utility SFT (field-aware)      83.6 (1.9)    +1.21 [-0.68,+3.11] 8/10
+  7 plain GRPO (Method E)           83.9 (0.7)    +0.91 [-0.31,+2.14] 8/10
+  8 KUGPO (IG)                      84.7 (2.2)    +0.16 [-2.10,+2.41] 6/10
+  8F field-aware KUGPO              84.8 (2.0)   
+  9F 8F, shuffled utility           77.5 (2.1)    +7.31 [+4.62,+10.00] 10/10

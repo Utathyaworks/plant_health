@@ -1,0 +1,21 @@
+#!/bin/bash
+#SBATCH -A <account>
+#SBATCH -p <gpu-partition>
+#SBATCH --qos=<qos>
+#SBATCH --gres=gpu:1
+#SBATCH -c 12
+#SBATCH --mem=80G
+#SBATCH -t 48:00:00
+#SBATCH -J ayur-tt
+#SBATCH -o logs/%x-%j.out
+# METHODS="cot sc" N=16 sbatch tt.sb  -> smoke; without N: full test split. A rerun resumes.
+set -uo pipefail; FAIL=
+R=${ENV_ROOT:-.}; source $R/miniforge/etc/profile.d/conda.sh; conda activate main
+export HF_HOME=$R/hf HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false VLLM_LOGGING_LEVEL=WARNING VLLM_USE_FLASHINFER_SAMPLER=0
+cd ./eval; hostname; nvidia-smi -L || exit 1
+for m in ${METHODS:-cot sc budget selftrans clp fewshot}; do
+  echo "===== $m $(date)"
+  python tt_baselines.py ${TAG:-qwen25vl-3b} $m test ${N:-} || { echo "FAILED $m"; FAIL=1; }
+done
+[ -n "${FAIL:-}" ] && exit 1
+echo ALL_DONE
