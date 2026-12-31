@@ -1,4 +1,4 @@
-"""Per gold training row: relatives' evidence e(x) (leave-one-out, from evidence.jsonl) and the question plant's own
+"""Per training row: relatives' evidence e(x) (leave-one-out, from evidence.jsonl) and the question plant's own
 rasa / virya / vipaka (training facts, for the claim check in the EAPO reward). Writes train/eapo_meta.jsonl."""
 import json
 src = open("./paperfig/evidence.py").read()

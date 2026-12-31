@@ -10,7 +10,7 @@ T = ['qwen25vl-3b', 'medgemma-4b', 'internvl3-1b']; PR = re.compile(r'P\d+')
 ok = C.defaultdict(dict); X = {}
 for t in T:
     for r in S.rec(t):
-        if r['cond'] == 'photo' and r['rot'] == 0 and r['x']['status'] == 'gold': ok[r['id']][t] = r['ok']; X[r['id']] = r['x']
+        if r['cond'] == 'photo' and r['rot'] == 0: ok[r['id']][t] = r['ok']; X[r['id']] = r['x']
 def unit_table(key, minn):
     U = C.defaultdict(list)
     for i, x in X.items():

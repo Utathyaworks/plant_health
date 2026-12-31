@@ -26,7 +26,7 @@ def load(split):
         if r['V']:
             V = np.array([r['V'].get(k) if r['V'].get(k) is not None else -30.0 for k in L]); V = V - np.logaddexp.reduce(V)
         R.append(dict(id=r['id'], q=r['id'].rsplit('-', 1)[0], lang=x['lang'], L=L, y=L.index(x['answer']), M=M, J=np.array(r['J']), V=V,
-                      gold=x['status'] == 'gold'))
+                      gold=True))
     return R
 TR, TE = load('train'), load('test')
 nl = TE[0]['M'].shape[0] - 1

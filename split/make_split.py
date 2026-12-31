@@ -36,7 +36,7 @@ with open('split/items_split_v1.tsv', 'w') as f:
 h = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 open('split/SHA256SUMS', 'w').write(''.join(f'{h(p)}  {p}\n' for p in ['split/split_v1.json', 'split/items_split_v1.tsv', 'items_v2.jsonl', 'make_split.py']))
 print('plants', len(order), 'held out', len(T), f'({len(T)/len(order):.1%})'); print('questions', dict(cnt), {k: f'{v/len(G):.1%}' for k, v in cnt.items()}); print('items', dict(icnt))
-for key in ('area', 'cat', 'lang', 'status'):
+for key in ('area', 'cat', 'lang'):
     c = {s: C.Counter(x[key] for x in X if S[x['group']] == s) for s in ('test', 'train')}; tot = C.Counter(x[key] for x in X)
     print(key, {k: f"{c['test'][k]} ({c['test'][k]/tot[k]:.0%})" for k in sorted(tot)})
 print(open('split/SHA256SUMS').read())

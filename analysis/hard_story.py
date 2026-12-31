@@ -1,4 +1,4 @@
-"""Test set split by plant difficulty x type difficulty (same rules as make_layers.py), per model. Verified items, photo, rotation 0."""
+"""Test set split by plant difficulty x type difficulty (same rules as make_layers.py), per model. Photo condition, rotation 0."""
 import sys, os, json, collections as C
 sys.path.insert(0, os.getcwd())
 src = open("make_layers.py").read(); src = src[:src.index("json.dump(dict(version")]; exec(src)
@@ -7,7 +7,7 @@ out = {}
 for m in ["qwen25vl-3b", "medgemma-4b", "internvl3-1b", "qwen3vl-2b", "smolvlm2-2b"]:
     g = C.defaultdict(list); crit_g = C.defaultdict(list)
     for r in score.rec(m):
-        if r["cond"] != "photo" or r["rot"] != 0 or r["x"]["status"] != "gold": continue
+        if r["cond"] != "photo" or r["rot"] != 0: continue
         gr = r["x"]["group"]
         if Sp[gr] != "test": continue
         ph_ = bool(A[gr] & hardp); th = G[gr][0]["tpl"] in HT

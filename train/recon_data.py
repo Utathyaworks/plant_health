@@ -1,4 +1,4 @@
-"""Knowledge-reconstruction training data (Method E, real model). Training plants only; tier-A (gold) and tier-B (recorded, not gold-verified) KB facts that no
+"""Knowledge-reconstruction training data (Method E, real model). Training plants only; tier-A and tier-B KB facts that no
 training question uses. Each fact becomes a true claim in the benchmark's claim-verification format (True / False / Not sure, English);
 each true claim is paired with one false claim about the same plant:
   vīrya, vipāka: another value (single-valued); doṣa: the opposite direction; rasa, guṇa: a value not recorded for the plant;

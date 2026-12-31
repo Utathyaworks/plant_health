@@ -1,4 +1,4 @@
-"""Training data for the post-training baselines. Gold training items only (Vaidya-pending items excluded), photo condition,
+"""Training data for the post-training baselines. Training items, photo condition,
 released option order. Photos resized once as at evaluation (longest side 1024 for one photo, 640 for several) and saved as JPEG.
 Writes ../train/gold.jsonl: id, lang, tpl, area, text (eval prompt text with MARK per photo), cot_text (chain-of-thought body),
 images (resized files), letters, answer, rejected (DPO: the base model's zero-shot answer if wrong, else a fixed wrong content option)."""
@@ -24,7 +24,7 @@ n = 0; nrej = 0
 with open(O + '/gold.jsonl', 'w') as f:
     for l in open(D + '/items_v2.jsonl'):
         x = json.loads(l)
-        if SG[x['group']] != 'train' or x['status'] != 'gold': continue
+        if SG[x['group']] != 'train': continue
         text, imgs = build_text(x, 'photo'); side = 1024 if len(imgs) == 1 else 640
         body = text[len(INSTR[x['lang']]) + 1:]; body = body[: body.rfind(ANS[x['lang']])].rstrip()
         L = list(x['options']); k = x['option_keys']

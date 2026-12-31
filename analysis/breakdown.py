@@ -36,7 +36,7 @@ for fn in sys.argv[1:]:
     R = C.defaultdict(C.Counter)
     for l in open(fn):
         o = json.loads(l); iid = o["key"].split("|")[0]; x = X.get(iid)
-        if not x or x["status"] != "gold" or SG.get(x["group"]) != "test": continue
+        if not x or SG.get(x["group"]) != "test": continue
         ok = pred(o, list(x["options"])) == x["answer"]
         for g in (group(x), "ALL"): R[g]["n"] += 1; R[g]["k"] += ok
     cell = lambda r: f"{100*r['k']/r['n']:5.1f}±{196*math.sqrt(r['k']/r['n']*(1-r['k']/r['n'])/r['n']):4.1f} n={r['n']:<5d}" if r["n"] else " " * 20

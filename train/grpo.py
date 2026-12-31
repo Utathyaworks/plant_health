@@ -50,7 +50,7 @@ qid = lambda r: r['id'].rsplit('-', 1)[0]           # question id without the la
 byq = C.defaultdict(dict); [byq[qid(r)].__setitem__(r['lang'], r) for r in rows]
 Q = sorted(byq); random.Random(0).shuffle(Q)
 langs = ['en', 'hi', 'bn', 'as']; sel = []
-if a.algo == 'xlgrpo':   # every question with all four languages verified; its four rows kept together (en, hi, bn, as)
+if a.algo == 'xlgrpo':   # every question with all four languages; its four rows kept together (en, hi, bn, as)
     Q4 = [q for q in Q if all(lg in byq[q] for lg in langs)]
     if a.n: Q4 = Q4[:max(1, a.n // 4)]
     for q in Q4: sel += [byq[q][lg] for lg in langs]

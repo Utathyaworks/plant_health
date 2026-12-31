@@ -28,7 +28,7 @@ def above(rs): return mean((r['ok'] - r['ch']) / (1 - r['ch']) for r in rs)
 def byab(rs, f): g = C.defaultdict(list); [g[f(r)].append(r) for r in rs]; return {k: round(above(v), 4) for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))}
 def by(rs, f): g = C.defaultdict(list); [g[f(r)].append(r) for r in rs]; return {k: round(mean(r['ok'] for r in v), 4) for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))}
 def circ(rs):
-    c = C.defaultdict(list); [c[r['id']].append(r['ok']) for r in rs if r['x']['status'] == 'gold']; return c
+    c = C.defaultdict(list); [c[r['id']].append(r['ok']) for r in rs]; return c
 def share(it):
     c = C.Counter(it); n = sum(c.values()); return {str(k): round(v / n, 3) for k, v in sorted(c.items(), key=lambda kv: str(kv[0]))}
 def ece(rs, b=10):
@@ -49,16 +49,15 @@ if SPLIT: SG = json.load(open(D + f'/split/{SPLITFILE}.json'))['split']
 for tag in sys.argv[1:]:
     R = rec(tag)
     if SPLIT: R = [r for r in R if SG[r['x']['group']] == SPLIT]
-    allph = [r for r in R if r['cond'] == 'photo']; ph = [r for r in allph if r['rot'] == 0]; g = [r for r in ph if r['x']['status'] == 'gold']
+    allph = [r for r in R if r['cond'] == 'photo']; ph = [r for r in allph if r['rot'] == 0]; g = ph
     areas = by(g, lambda r: r['x']['area'])
-    nm = {r['id']: r['ok'] for r in R if r['cond'] == 'named' and r['x']['status'] == 'gold'}
+    nm = {r['id']: r['ok'] for r in R if r['cond'] == 'named'}
     grp = C.defaultdict(list); [grp[r['x']['group']].append(r['ok']) for r in g]
     res = dict(model=tag, n_gold=len(g), accuracy=round(mean(r['ok'] for r in g), 4), ci95=boot(g),
         above_chance_macro_area=round(mean(above([r for r in g if r['x']['area'] == a]) for a in areas), 4),
         per_area=areas, per_area_above=byab(g, lambda r: r['x']['area']), per_ability=by(g, lambda r: r['x']['cat']), per_ability_above=byab(g, lambda r: r['x']['cat']),
         per_area_ability=by(g, lambda r: r['x']['area'] + '-' + r['x']['cat']), per_language_ability=by(g, lambda r: r['x']['lang'] + '-' + r['x']['cat']), per_language=by(g, lambda r: r['x']['lang']),
         per_modality=by(g, lambda r: r['x']['modality']), per_type=by(g, lambda r: r['x']['tpl']),
-        pending_accuracy=round(mean(r['ok'] for r in ph if r['x']['status'] != 'gold'), 4),
         named_accuracy=round(mean(nm.values()), 4) if nm else None,
         recognition_gap=round(mean(nm[r['id']] - r['ok'] for r in g if r['id'] in nm), 4) if nm else None,
         cross_lingual_all_correct=round(mean(float(all(v)) for v in grp.values() if len(v) >= 2), 4),
@@ -67,7 +66,7 @@ for tag in sys.argv[1:]:
         not_sure_rate=round(mean(float(r['ns']) for r in g), 4),
         selective_accuracy=round(mean(r['ok'] for r in g if r['parsed'] and not r['ns']), 4),
         circular_accuracy=round(mean(float(all(v)) for v in circ(allph).values()), 4),
-        letter_chosen=share(r['pred'] for r in allph if r['x']['status'] == 'gold'), letter_gold=share(r['x']['answer'] for r in allph if r['x']['status'] == 'gold'),
+        letter_chosen=share(r['pred'] for r in allph), letter_gold=share(r['x']['answer'] for r in allph),
         ece=ece(g), parse_fail=round(mean(float(not r['parsed']) for r in R), 4))
     json.dump(res, open(f'{D}/eval/results/{tag}{"." + SPLIT if SPLIT else ""}.json', 'w'), indent=1); rows.append(res)
     print(json.dumps({k: v for k, v in res.items() if not k.startswith('per_')}))

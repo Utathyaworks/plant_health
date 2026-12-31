@@ -104,7 +104,7 @@ Each script's header gives its usage. The scripts are research code run on our c
 
 ## Licence
 
-To be announced. Photos keep their own licences (CC0, CC BY or CC BY-SA), listed per file in `data/image_credits.csv`; credit the authors when reusing a photo.
+Data, knowledge base and knowledge graph (on Hugging Face): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), non-commercial research only. Source content keeps its own licence or terms ([SOURCES.md](SOURCES.md)). Photos keep their own licences (CC0, CC BY or CC BY-SA), listed in `data/image_credits.csv`. Code: to be announced.
 
 ## Citation
 

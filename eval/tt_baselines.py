@@ -64,7 +64,7 @@ def final(text, L):   # last explicit "Answer: X"; else the parser on the last n
 POOL = C.defaultdict(list)
 if meth == 'fewshot':
     for x in ALL:
-        if SG[x['group']] == 'train' and x['status'] == 'gold': POOL[(x['tpl'], x['lang'])].append(x)
+        if SG[x['group']] == 'train': POOL[(x['tpl'], x['lang'])].append(x)
 cache = {}
 def load(i, side):
     if (i, side) not in cache:

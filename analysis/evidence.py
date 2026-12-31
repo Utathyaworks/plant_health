@@ -2,7 +2,7 @@
 P(plant p has value v of attribute a) = hierarchical shrinkage over p's training relatives: genus <- family <- global (a_g, a_f
 as fit by lpi_prior.py). Each benchmark question type maps these per-plant probabilities to a distribution over its options.
 Outputs:
-  train/evidence.jsonl   e(x) over option letters for gold training items (SFT soft targets / RL reward)
+  train/evidence.jsonl   e(x) over option letters for training items (SFT soft targets / RL reward)
   printed: test-set accuracy of answering from relatives' evidence alone, per type, vs chance and the zero-shot model."""
 import json, re, math, collections as C
 K = "./kb/tables/"; D = "./"
@@ -129,7 +129,7 @@ ft = open(D + f"train/evidence_test{SUF}.jsonl", "w")
 with open(D + f"train/evidence{SUF}.jsonl", "w") as f:
     for x in X:
         s = SG[x["group"]]
-        if x["status"] != "gold" or s not in ("train", "test"): continue
+        if s not in ("train", "test"): continue
         r = evidence(x)
         if r is None: continue
         e, cov = r

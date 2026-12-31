@@ -20,7 +20,6 @@ path = {r[h.index('image_id')]: K + r[h.index('file')] for r in rows[1:]}
 X = [x for x in map(json.loads, open(D + '/items_v2.jsonl')) if SG[x['group']] == split]
 X.sort(key=lambda x: hashlib.md5(x['id'].encode()).hexdigest())
 if limit: X = X[:limit]
-if split == 'train': X = [x for x in X if x['status'] == 'gold']
 if os.environ.get('MAXN'): X = X[:int(os.environ['MAXN'])]   # fixed hash-ordered sample (train probe for fitting weights)
 fn = f"{D}/eval/out/{tag}.layers.{split}{'.smoke' if limit else ''}.jsonl"
 if limit and os.path.exists(fn): os.remove(fn)

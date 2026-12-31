@@ -9,8 +9,8 @@ R = {}; NM = {}
 for t in TAGS:
     rs = S.rec(t)
     if os.environ.get('SPLIT'): SG = json.load(open(os.path.dirname(os.path.dirname(os.path.abspath(__file__))) + '/split/split_v1.json'))['split']; rs = [r for r in rs if SG[r['x']['group']] == os.environ['SPLIT']]
-    R[t] = {r['id']: r for r in rs if r['cond'] == 'photo' and r['rot'] == 0 and r['x']['status'] == 'gold'}
-    NM[t] = {r['id']: r for r in rs if r['cond'] == 'named' and r['x']['status'] == 'gold'}
+    R[t] = {r['id']: r for r in rs if r['cond'] == 'photo' and r['rot'] == 0}
+    NM[t] = {r['id']: r for r in rs if r['cond'] == 'named'}
 ids = sorted(set.intersection(*[set(R[t]) for t in TAGS])); X = {i: R[TAGS[0]][i]['x'] for i in ids}
 for t in TAGS: assert len(R[t]) == len(ids), (t, len(R[t]), len(ids))
 out = {}; P = print
@@ -26,7 +26,7 @@ def table(name, f, minn=1):
             rr = grp(f, t)[k]; row[t] = [round(mean(r['ok'] for r in rr), 3), round(above(rr), 3)]
         o[str(k)] = row; P(f"{str(k):28s} {row['n']:6d} {row['chance']:.2f} " + '  '.join(f'{row[t][0]:.3f}/{row[t][1]:+.3f}' for t in TAGS))
     out[name] = o
-P('models', TAGS, 'gold photo items', len(ids))
+P('models', TAGS, 'photo items', len(ids))
 table('by template', lambda x: x['tpl'], 50)
 table('by number of options', lambda x: len(x['options']))
 table('by number of photos', lambda x: min(len(x['images']), 3))
